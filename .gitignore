@@ -5,3 +5,4 @@ out/logs/
 alerts.env
 state/monitor.log*
 Set GitHub secrets*.cmd
+state/github_clock.log*

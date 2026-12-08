@@ -127,7 +127,7 @@ GitHub runs `.github/workflows/btc-monitor.yml` every 15 min, at minutes 4, 19, 
 * **Test:** Actions → btc-capitulation-monitor → Run workflow, then tick `test_alert`. The run turns red if a channel fails. From this PC: `gh workflow run btc-monitor.yml -f test_alert=true`.
 * **See what it did:** each run's log is on the Actions tab. The current state is the latest `state/monitor_state.json`. To read it here, run `git pull`, then `python monitor.py --status`.
 * **Limits:**
-  * Scheduled runs are best effort: they can start 5–15 min late, and GitHub can skip some when it is busy. On 8 Dec 2026 the first schedule (`*/15`) had not started a single run after 4 hours, which is why it moved off the busy minutes.
+  * Scheduled runs are best effort: they can start 5–15 min late, and GitHub can skip some when it is busy. On 8 Dec 2026 the first schedule (`*/15`) had not started a single run after 4 hours, which is why it moved off the busy minutes. While GitHub's scheduler stays silent, the laptop task "BTC monitor GitHub clock" starts the runs instead (see "On this PC").
   * Public repos get unlimited Actions minutes. A private repo would need the cron at `*/30` (about 1,440 min/month).
   * GitHub pauses schedules in repos with no activity for 60 days. The monitor's own state commits count as activity. If GitHub ever emails that the workflow was disabled, re-enable it on the Actions tab.
 
@@ -141,7 +141,7 @@ python run_all.py
 `run_all.py` runs everything in about 2 minutes and ends with the headline numbers. Each step's log goes to `out/logs/`. The steps:
 
 1. Fetch fresh candles.
-2. Run the 37 tests.
+2. Run the 40 tests.
 3. Replay the live monitor.
 4. Run the earlier capitulation study and its replays, backtest and optimization.
 5. Run one live check as a dry run, on a copy of the state, sending nothing.
@@ -156,13 +156,16 @@ Use `--offline` to skip the network steps and `--skip-tests` to skip the tests.
 | `python replay.py` | the replays above → `out/replay_v2_alerts.json`, `out/chart_dec2026_v2.png`; `--seed-state` re-seeds `state/` |
 | `node research_alts.js` | re-runs the alt research from Binance (Node ≥18 or a browser console) |
 | `python frequency.py` | how often sell-offs and rebounds happened at each threshold (last 12 months and 2012–2026) |
-| `python -m pytest tests -q` | 37 tests: parsers, failure handling, alert delivery, both replays, exact match with the chat's alerts, parity with pandas, and the capitulation study's regression tests |
+| `python -m pytest tests -q` | 40 tests: parsers, failure handling, alert delivery, both replays, exact match with the chat's alerts, parity with pandas, and the capitulation study's regression tests |
 | `python windows_task.py --enable` / `--disable` | resume / pause the backup task on this laptop; `--status` shows its log |
+| `python windows_task.py --clock --status` | the laptop clock for GitHub: last and next tick and its log (`--clock --disable` pauses it) |
+| `python github_clock.py --dry-run` | says whether the clock would start a GitHub run now, without starting one |
 
 **Local settings and the backup task:**
 
 * Local runs read their settings from `alerts.env`, which stays private and out of git. The template is `alerts.env.example`.
 * The Windows task **BTC capitulation monitor** runs `pythonw.exe monitor.py --once --log state\monitor.log` every 15 minutes while you are logged in. It is **paused** while GitHub runs the monitor. Never run both: every alert would come twice, and the two copies would keep separate state.
+* The Windows task **BTC monitor GitHub clock** (since 8 Dec 2026) fills in for GitHub's scheduler, which had not started a single run for this new repo. Every 15 minutes it runs `github_clock.py`. That script starts one GitHub run (like "Run workflow") unless GitHub itself started a scheduled run in the last 25 minutes. It checks no prices itself, so it is safe next to GitHub: all checks, alerts and state stay there. It needs GitHub CLI signed in on this PC and works only while the PC is on. Once GitHub's own runs show up (`event=schedule` on the Actions tab), it does nothing; remove it with `python windows_task.py --clock --remove`.
 * To switch back to the laptop:
   1. Run `git pull`, so the laptop starts from GitHub's latest state.
   2. Run `python windows_task.py --enable`.
@@ -257,6 +260,6 @@ Coin Metrics community daily data (CC BY-NC 4.0) runs to 2026-05-23. Binance BTC
 | `research.py`, `capdetect.py`, `calib.py`, `fastcalib.py`, `data_io.py` | the capitulation study: features, episodes, grid search and walk-forward |
 | `intraday_backtest.py`, `optimize.py` | the previous monitor on every hour since 2017; robustness + purged walk-forward |
 | `legacy/monitor_chat.py` | the chat's first monitor, frozen for A/B tests |
-| `tests/` | the 37 tests; `tests/expected/` holds the chat's outputs for exact regression |
+| `tests/` | the 40 tests; `tests/expected/` holds the chat's outputs for exact regression |
 | `data/` | candles (`btc_daily_close_qvol_2025-06-01.txt` and `hourly_closes_2026-12-03.json` feed `replay.py`); `data/snapshot_20261207/` is the chat's first study's frozen inputs |
 | `out/` | results and charts |
