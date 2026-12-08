@@ -479,7 +479,7 @@ def notify(kind: str, prio: int, msg: str) -> bool:
     if DRY_RUN:
         return True
     if not channels():               # nowhere to send it (e.g. secrets not set yet): keep it for later runs
-        print("no alert channel configured: alert not sent", file=sys.stderr)
+        print("no alert channel configured: alert not sent yet, kept for up to 24 h", file=sys.stderr)
         return False
     topic = os.environ.get("NTFY_TOPIC")
     if topic:
@@ -682,7 +682,8 @@ def main():
               "  ".join(f"{c}: {'sent' if LAST_SEND.get(c) is None else 'FAILED'}" for c in ch))
         sys.exit(0 if ok else 1)
     if not DRY_RUN and not channels():
-        print(f"warning: no alert channel configured (see {CONFIG}); alerts are only printed", file=sys.stderr)
+        print(f"warning: no alert channel configured (set one in {CONFIG} or the GitHub secrets); "
+              f"alerts wait up to 24 h in the state's outbox", file=sys.stderr)
     if a.loop:
         while True:
             try:
