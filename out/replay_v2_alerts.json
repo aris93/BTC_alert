@@ -1,0 +1,26 @@
+{
+ "breakout": [
+  [
+   "2026-08-20 00:00 UTC",
+   "BREAKOUT",
+   "BTC breakout confirmed on the 2026-08-19 daily close: $69,335, 6.7% above the 21-day range high $64,963 (range 3%), volume 2.7x its 20-day average, above the 200-day average. History: alts +5% within 3 days after 72% of these breakouts (in-sample, 20 since 2019); a year-by-year out-of-sample test gave ~55% vs 45% on a random day. Typical dip -3%."
+  ],
+  [
+   "2026-09-22 00:00 UTC",
+   "BREAKOUT",
+   "BTC breakout confirmed on the 2026-09-21 daily close: $86,620, 6.6% above the 21-day range high $81,270 (range 7%), volume 2.4x its 20-day average, above the 200-day average. History: alts +5% within 3 days after 72% of these breakouts (in-sample, 20 since 2019); a year-by-year out-of-sample test gave ~55% vs 45% on a random day. Typical dip -3%."
+  ]
+ ],
+ "crash": [
+  [
+   "2026-12-04 23:00 UTC",
+   "CRASH-SETUP",
+   "BTC crash setup at $46,019 (3d -22.9%, 14d -21.9%). Do not buy yet: the BUY alert comes when BTC is +3% and the alt basket +5% off their lows (typically ~16 h later)."
+  ],
+  [
+   "2026-12-05 18:00 UTC",
+   "REBOUND-BUY",
+   "Rebound confirmed: BTC $44,411, +7.5% off its low $41,328; alts median +5.9% off lows (ADA +7%, AVAX +6%, LINK +6%, ETH +6%, DOGE +6%, SOL +6%, XRP +5%). Plan: target +5%, stop -5%; exit if BTC closes an hour below $41,328. History (23 crashes since 2017, 7 alts, 1h data): alts touched +5% within 3 days 78%, +5% before -5% 68%, typical worst dip -5%. Buying at the crash itself instead: 59% / 10% / -12%."
+  ]
+ ]
+}

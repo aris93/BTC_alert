@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+out/logs/
+*.tmp
+alerts.env
+state/monitor.log*

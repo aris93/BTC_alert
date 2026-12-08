@@ -1,0 +1,33 @@
+{
+ "level": 2,
+ "next_check": "2026-12-07T18:30:00Z",
+ "last_check": "2026-12-07T18:00:00Z",
+ "last_price": 47317.0,
+ "episode": {
+  "signal_time": "2026-12-04T23:00:00Z",
+  "signal_price": 46019.0,
+  "signal_day": "2026-12-04",
+  "low": 41328.0,
+  "low_time": "2026-12-05T13:00:00Z",
+  "last_l4": "2026-12-05T23:00:00Z",
+  "rebound_sent": true,
+  "breakdown_sent": false,
+  "close_checked": true,
+  "wick_low": 40833.0
+ },
+ "flush": {
+  "start": "2026-12-04T08:00:00Z",
+  "price": 50625.0,
+  "last_seen": "2026-12-06T10:00:00Z"
+ },
+ "history": [],
+ "eff_level": 3,
+ "features": {
+  "price": 47317.0,
+  "hi90": 86620.0,
+  "dd90": -0.4537404756407296,
+  "r3": 0.0399340659340659,
+  "r7": -0.2062637344203445,
+  "rsi14": 25.161144900281954
+ }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "time": "2026-12-04 08:00 UTC",
+  "kind": "FLUSH",
+  "price": 50625,
+  "msg": [
+   4,
+   "BTC flush in progress: $50,625 | 90d dd -41.6% | 3d -15.2% | 7d -15.5% | RSI 16. Capitulation trigger = 3d <= -20% (below ~$47,757 today). Checks every 30 min."
+  ]
+ },
+ {
+  "time": "2026-12-04 23:00 UTC",
+  "kind": "CAPITULATION",
+  "price": 46019,
+  "msg": [
+   5,
+   "BTC CAPITULATION signal: $46,019 | 90d dd -46.9% | 3d -22.9% | RSI 13. Intraday trigger; daily-close check after 00:00 UTC. History (n=16 since 2012): +15% bounce before a further -15% in 13/16; median extra downside -4% (worst -38%); median 90d return +29%."
+  ]
+ },
+ {
+  "time": "2026-12-05 00:00 UTC",
+  "kind": "CLOSE-CONFIRMED",
+  "price": 45500,
+  "msg": [
+   5,
+   "Signal day 2026-12-04 closed $45,500 (3d -23.8%, 90d dd -47.5%): capitulation confirmed on the daily close (the entry the history above measures). Breakdown alert now below $38,675."
+  ]
+ },
+ {
+  "time": "2026-12-06 11:00 UTC",
+  "kind": "REBOUND",
+  "price": 44957,
+  "msg": [
+   4,
+   "BTC rebound: 1h close $44,957 = +8.8% off the lowest 1h close $41,328 (wick low $40,833); -2.3% vs signal $46,019. History: after a +8% bounce the low was retested within 60d in 7/16 cases."
+  ]
+ }
+]

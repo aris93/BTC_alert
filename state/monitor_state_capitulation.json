@@ -1,0 +1,39 @@
+{
+ "level": 2,
+ "next_check": "2026-12-08T14:45:01Z",
+ "last_check": "2026-12-08T13:45:01Z",
+ "last_price": 47687.24,
+ "episode": {
+  "signal_time": "2026-12-04T23:00:00Z",
+  "signal_price": 46018.56,
+  "signal_day": "2026-12-04",
+  "low": 41328.11,
+  "low_time": "2026-12-05T13:00:00Z",
+  "last_l4": "2026-12-05T23:00:00Z",
+  "rebound_sent": true,
+  "breakdown_sent": false,
+  "close_checked": true,
+  "confirmed": true,
+  "ref_price": 45500.0,
+  "last_confirmed_day": "2026-12-05",
+  "wick_low": 40832.87
+ },
+ "flush": {
+  "start": "2026-12-04T08:00:00Z",
+  "price": 50624.86,
+  "last_seen": "2026-12-06T10:00:00Z"
+ },
+ "history": [],
+ "eff_level": 2,
+ "features": {
+  "price": 47687.24,
+  "hi90": 86620.0,
+  "dd90": -0.4494661740937428,
+  "r3": 0.10697929441248344,
+  "r7": -0.20116951932715454,
+  "rsi14": 26.283397789093584
+ },
+ "last_l4_close": "2026-12-05",
+ "fail_count": 0,
+ "source": "binance"
+}

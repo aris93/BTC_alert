@@ -1,0 +1,42 @@
+name: btc-capitulation-monitor
+on:
+  schedule:
+    - cron: "*/15 * * * *"      # invocation tick; monitor.py decides 4h/2h/1h/30m/15m full checks + price tripwire
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Send a test alert on every configured channel instead of checking"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: btc-monitor
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run monitor (python stdlib only, no installs)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          if [ "${{ inputs.test_alert }}" = "true" ]; then python3 monitor.py --test-alert; exit $?; fi
+          python3 monitor.py --once --state state/monitor_state.json
+      - name: Persist state
+        if: ${{ inputs.test_alert != true }}
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "btc-monitor"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/monitor_state.json
+            git commit -q -m "monitor state $(date -u +%FT%TZ) [skip ci]"
+            git pull -q --rebase && git push -q
+          fi

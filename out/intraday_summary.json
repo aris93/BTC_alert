@@ -1,0 +1,337 @@
+{
+ "period": [
+  "2017-08-17 04:00:00+00:00",
+  "2026-12-07 22:00:00+00:00"
+ ],
+ "hourly_bars": 81466,
+ "v2": {
+  "full_checks": 35846,
+  "checks_per_day": 10.5,
+  "tripwire_checks": 136,
+  "cadence_time_share": {
+   "15m": 0.0052,
+   "30m": 0.0082,
+   "60m": 0.0712,
+   "120m": 0.5041,
+   "240m": 0.4114
+  },
+  "alerts": {
+   "FLUSH": 19,
+   "CAPITULATION": 18,
+   "REBOUND": 15,
+   "CLOSE-CONFIRMED": 9,
+   "CLOSE-NOT-CONFIRMED": 8,
+   "BREAKDOWN": 2
+  },
+  "capitulation_out15": {
+   "all": {
+    "k": 9,
+    "n": 17,
+    "p": 0.529,
+    "ci": [
+     0.31,
+     0.738
+    ]
+   },
+   "close_confirmed": {
+    "k": 5,
+    "n": 9,
+    "p": 0.556,
+    "ci": [
+     0.267,
+     0.811
+    ]
+   },
+   "intraday_only": {
+    "k": 4,
+    "n": 8,
+    "p": 0.5,
+    "ci": [
+     0.215,
+     0.785
+    ]
+   },
+   "confirmed_entry_at_close": {
+    "k": 5,
+    "n": 9,
+    "p": 0.556,
+    "ci": [
+     0.267,
+     0.811
+    ]
+   },
+   "confirmed_entry_at_close_daily_barrier": {
+    "k": 6,
+    "n": 9,
+    "p": 0.667,
+    "ci": [
+     0.354,
+     0.879
+    ]
+   }
+  },
+  "capitulation_out10": {
+   "all": {
+    "k": 8,
+    "n": 18,
+    "p": 0.444,
+    "ci": [
+     0.246,
+     0.663
+    ]
+   },
+   "close_confirmed": {
+    "k": 3,
+    "n": 10,
+    "p": 0.3,
+    "ci": [
+     0.108,
+     0.603
+    ]
+   },
+   "intraday_only": {
+    "k": 5,
+    "n": 8,
+    "p": 0.625,
+    "ci": [
+     0.306,
+     0.863
+    ]
+   },
+   "confirmed_entry_at_close": {
+    "k": 5,
+    "n": 9,
+    "p": 0.556,
+    "ci": [
+     0.267,
+     0.811
+    ]
+   },
+   "confirmed_entry_at_close_daily_barrier": {
+    "k": 8,
+    "n": 9,
+    "p": 0.889,
+    "ci": [
+     0.565,
+     0.98
+    ]
+   }
+  },
+  "capitulation_median_mae60": -0.23392789997055002,
+  "capitulation_median_maxup30": 0.20327925084914777,
+  "confirmed_median_mae60_alert": -0.16811262532466376,
+  "confirmed_median_mae60_close": -0.17375012459942302,
+  "rebound_out15": {
+   "k": 7,
+   "n": 14,
+   "p": 0.5,
+   "ci": [
+    0.268,
+    0.732
+   ]
+  },
+  "breakdown_out15": {
+   "k": 2,
+   "n": 2,
+   "p": 1.0,
+   "ci": [
+    0.342,
+    1.0
+   ]
+  },
+  "flush": {
+   "n": 19,
+   "followed_by_capitulation_14d": 10,
+   "out15": {
+    "k": 9,
+    "n": 19,
+    "p": 0.474,
+    "ci": [
+     0.273,
+     0.683
+    ]
+   }
+  },
+  "daily_close_episodes_in_period": [
+   "2017-09-14",
+   "2017-12-22",
+   "2018-01-16",
+   "2018-02-05",
+   "2020-03-12",
+   "2021-05-19",
+   "2022-06-13",
+   "2022-11-09",
+   "2026-02-05",
+   "2026-12-04"
+  ],
+  "daily_close_episodes_without_alert": []
+ },
+ "chat": {
+  "full_checks": 35923,
+  "checks_per_day": 10.6,
+  "tripwire_checks": 132,
+  "cadence_time_share": {
+   "15m": 0.0051,
+   "30m": 0.0093,
+   "60m": 0.0716,
+   "120m": 0.5035,
+   "240m": 0.4105
+  },
+  "alerts": {
+   "FLUSH": 19,
+   "CAPITULATION": 11,
+   "REBOUND": 11,
+   "CLOSE-CONFIRMED": 6,
+   "CLOSE-NOT-CONFIRMED": 5,
+   "BREAKDOWN": 4
+  },
+  "capitulation_out15": {
+   "all": {
+    "k": 6,
+    "n": 10,
+    "p": 0.6,
+    "ci": [
+     0.313,
+     0.832
+    ]
+   },
+   "close_confirmed": {
+    "k": 2,
+    "n": 5,
+    "p": 0.4,
+    "ci": [
+     0.118,
+     0.769
+    ]
+   },
+   "intraday_only": {
+    "k": 4,
+    "n": 5,
+    "p": 0.8,
+    "ci": [
+     0.376,
+     0.964
+    ]
+   },
+   "confirmed_entry_at_close": {
+    "k": 2,
+    "n": 5,
+    "p": 0.4,
+    "ci": [
+     0.118,
+     0.769
+    ]
+   },
+   "confirmed_entry_at_close_daily_barrier": {
+    "k": 2,
+    "n": 5,
+    "p": 0.4,
+    "ci": [
+     0.118,
+     0.769
+    ]
+   }
+  },
+  "capitulation_out10": {
+   "all": {
+    "k": 5,
+    "n": 11,
+    "p": 0.455,
+    "ci": [
+     0.213,
+     0.72
+    ]
+   },
+   "close_confirmed": {
+    "k": 1,
+    "n": 6,
+    "p": 0.167,
+    "ci": [
+     0.03,
+     0.564
+    ]
+   },
+   "intraday_only": {
+    "k": 4,
+    "n": 5,
+    "p": 0.8,
+    "ci": [
+     0.376,
+     0.964
+    ]
+   },
+   "confirmed_entry_at_close": {
+    "k": 3,
+    "n": 5,
+    "p": 0.6,
+    "ci": [
+     0.231,
+     0.882
+    ]
+   },
+   "confirmed_entry_at_close_daily_barrier": {
+    "k": 4,
+    "n": 5,
+    "p": 0.8,
+    "ci": [
+     0.376,
+     0.964
+    ]
+   }
+  },
+  "capitulation_median_mae60": -0.1824890024123741,
+  "capitulation_median_maxup30": 0.2048153824322405,
+  "confirmed_median_mae60_alert": -0.16763547864979605,
+  "confirmed_median_mae60_close": -0.16435638885535364,
+  "rebound_out15": {
+   "k": 5,
+   "n": 10,
+   "p": 0.5,
+   "ci": [
+    0.237,
+    0.763
+   ]
+  },
+  "breakdown_out15": {
+   "k": 3,
+   "n": 4,
+   "p": 0.75,
+   "ci": [
+    0.301,
+    0.954
+   ]
+  },
+  "flush": {
+   "n": 19,
+   "followed_by_capitulation_14d": 9,
+   "out15": {
+    "k": 9,
+    "n": 19,
+    "p": 0.474,
+    "ci": [
+     0.273,
+     0.683
+    ]
+   }
+  },
+  "daily_close_episodes_in_period": [
+   "2017-09-14",
+   "2017-12-22",
+   "2018-01-16",
+   "2018-02-05",
+   "2020-03-12",
+   "2021-05-19",
+   "2022-06-13",
+   "2022-11-09",
+   "2026-02-05",
+   "2026-12-04"
+  ],
+  "daily_close_episodes_without_alert": [
+   "2017-12-22",
+   "2018-01-16",
+   "2018-02-05",
+   "2026-02-05"
+  ]
+ },
+ "runtime_s": 52.9
+}

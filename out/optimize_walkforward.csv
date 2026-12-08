@@ -1,0 +1,112 @@
+target,method,year,rule,signal,outcome
+t15,research grid,2017,dd90<=-20% & r3<=-20%,2017-01-07,up
+t15,research grid,2017,dd90<=-20% & r3<=-20%,2017-03-18,up
+t15,research grid,2017,dd90<=-20% & r3<=-20%,2017-09-14,up
+t15,research grid,2018,dd90<=-20% & r3<=-20%,2018-02-05,up
+t15,research grid,2018,dd90<=-20% & r3<=-20%,2018-11-20,down
+t15,research grid,2020,dd90<=-20% & r3<=-20%,2020-03-12,up
+t15,research grid,2022,dd90<=-20% & r3<=-20%,2022-06-13,none
+t15,research grid,2022,dd90<=-20% & r3<=-20%,2022-11-09,none
+t15,research grid,2026,dd90<=-20% & r3<=-20%,2026-12-04,censored
+t15,research purged,2016,dd90<=-20% & r7<=-10% & r3<=-15%,2016-01-15,up
+t15,research purged,2016,dd90<=-20% & r7<=-10% & r3<=-15%,2016-06-22,up
+t15,research purged,2016,dd90<=-20% & r7<=-10% & r3<=-15%,2016-08-02,up
+t15,research purged,2017,dd90<=-20% & r3<=-20%,2017-01-07,up
+t15,research purged,2017,dd90<=-20% & r3<=-20%,2017-03-18,up
+t15,research purged,2017,dd90<=-20% & r3<=-20%,2017-09-14,up
+t15,research purged,2018,dd90<=-20% & r3<=-20%,2018-02-05,up
+t15,research purged,2018,dd90<=-20% & r3<=-20%,2018-11-20,down
+t15,research purged,2020,dd90<=-20% & r3<=-20%,2020-03-12,up
+t15,research purged,2022,dd90<=-20% & r3<=-20%,2022-06-13,none
+t15,research purged,2022,dd90<=-20% & r3<=-20%,2022-11-09,none
+t15,research purged,2026,dd90<=-20% & r3<=-20%,2026-12-04,censored
+t15,dd x r3 best,2016,dd90<=-10% & r3<=-18%,2016-06-22,up
+t15,dd x r3 best,2016,dd90<=-10% & r3<=-18%,2016-08-02,up
+t15,dd x r3 best,2017,dd90<=-10% & r3<=-20%,2017-01-07,up
+t15,dd x r3 best,2017,dd90<=-10% & r3<=-20%,2017-03-18,up
+t15,dd x r3 best,2017,dd90<=-10% & r3<=-20%,2017-09-14,up
+t15,dd x r3 best,2018,dd90<=-10% & r3<=-20%,2018-02-05,up
+t15,dd x r3 best,2018,dd90<=-10% & r3<=-20%,2018-11-20,down
+t15,dd x r3 best,2020,dd90<=-10% & r3<=-22%,2020-03-12,up
+t15,dd x r3 best,2022,dd90<=-10% & r3<=-22%,2022-06-13,none
+t15,dd x r3 best,2022,dd90<=-10% & r3<=-22%,2022-11-09,none
+t15,dd x r3 best,2026,dd90<=-10% & r3<=-20%,2026-12-04,censored
+t15,dd x r3 plateau,2016,dd90<=-10% & r3<=-18%,2016-06-22,up
+t15,dd x r3 plateau,2016,dd90<=-10% & r3<=-18%,2016-08-02,up
+t15,dd x r3 plateau,2017,dd90<=-10% & r3<=-20%,2017-01-07,up
+t15,dd x r3 plateau,2017,dd90<=-10% & r3<=-20%,2017-03-18,up
+t15,dd x r3 plateau,2017,dd90<=-10% & r3<=-20%,2017-09-14,up
+t15,dd x r3 plateau,2018,dd90<=-15% & r3<=-20%,2018-02-05,up
+t15,dd x r3 plateau,2018,dd90<=-15% & r3<=-20%,2018-11-20,down
+t15,dd x r3 plateau,2020,dd90<=-10% & r3<=-22%,2020-03-12,up
+t15,dd x r3 plateau,2022,dd90<=-10% & r3<=-22%,2022-06-13,none
+t15,dd x r3 plateau,2022,dd90<=-10% & r3<=-22%,2022-11-09,none
+t15,dd x r3 plateau,2026,dd90<=-10% & r3<=-22%,2026-12-04,censored
+t15,deployed rule,2016,dd90<=-20% & r3<=-20%,2016-06-22,up
+t15,deployed rule,2017,dd90<=-20% & r3<=-20%,2017-01-07,up
+t15,deployed rule,2017,dd90<=-20% & r3<=-20%,2017-03-18,up
+t15,deployed rule,2017,dd90<=-20% & r3<=-20%,2017-09-14,up
+t15,deployed rule,2018,dd90<=-20% & r3<=-20%,2018-02-05,up
+t15,deployed rule,2018,dd90<=-20% & r3<=-20%,2018-11-20,down
+t15,deployed rule,2020,dd90<=-20% & r3<=-20%,2020-03-12,up
+t15,deployed rule,2022,dd90<=-20% & r3<=-20%,2022-06-13,none
+t15,deployed rule,2022,dd90<=-20% & r3<=-20%,2022-11-09,none
+t15,deployed rule,2026,dd90<=-20% & r3<=-20%,2026-12-04,censored
+t10,research grid,2016,dd90<=-20% & r3<=-10% & RSI<=25,2016-08-02,up
+t10,research grid,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-03-18,up
+t10,research grid,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-07-15,up
+t10,research grid,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-09-14,up
+t10,research grid,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-11-12,up
+t10,research grid,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-12-22,up
+t10,research grid,2018,dd90<=-30% & r3<=-20%,2018-02-05,up
+t10,research grid,2018,dd90<=-30% & r3<=-20%,2018-11-20,down
+t10,research grid,2019,dd90<=-20% & r7<=-10% & r3<=-15%,2019-07-16,up
+t10,research grid,2019,dd90<=-20% & r7<=-10% & r3<=-15%,2019-09-25,down
+t10,research grid,2020,dd90<=-30% & r3<=-20%,2020-03-12,up
+t10,research grid,2022,dd90<=-30% & r3<=-20%,2022-06-13,down
+t10,research grid,2022,dd90<=-30% & r3<=-20%,2022-11-09,up
+t10,research grid,2026,dd90<=-20% & r7<=-10% & r3<=-15%,2026-02-05,up
+t10,research grid,2026,dd90<=-20% & r7<=-10% & r3<=-15%,2026-12-04,censored
+t10,research purged,2016,dd90<=-20% & r3<=-10% & RSI<=25,2016-08-02,up
+t10,research purged,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-03-18,up
+t10,research purged,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-07-15,up
+t10,research purged,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-09-14,up
+t10,research purged,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-11-12,up
+t10,research purged,2017,dd90<=-20% & r7<=-10% & r3<=-15%,2017-12-22,up
+t10,research purged,2018,dd90<=-30% & r3<=-20%,2018-02-05,up
+t10,research purged,2018,dd90<=-30% & r3<=-20%,2018-11-20,down
+t10,research purged,2020,dd90<=-30% & r3<=-20%,2020-03-12,up
+t10,research purged,2022,dd90<=-30% & r3<=-20%,2022-06-13,down
+t10,research purged,2022,dd90<=-30% & r3<=-20%,2022-11-09,up
+t10,research purged,2026,dd90<=-20% & r7<=-10% & r3<=-15%,2026-02-05,up
+t10,research purged,2026,dd90<=-20% & r7<=-10% & r3<=-15%,2026-12-04,censored
+t10,dd x r3 best,2016,dd90<=-30% & r3<=-18%,2016-08-02,up
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-01-07,down
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-03-18,up
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-05-27,up
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-06-14,up
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-07-15,up
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-09-14,up
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-11-12,up
+t10,dd x r3 best,2017,dd90<=-10% & r3<=-15%,2017-12-21,down
+t10,dd x r3 best,2020,dd90<=-10% & r3<=-22%,2020-03-12,up
+t10,dd x r3 best,2022,dd90<=-10% & r3<=-22%,2022-06-13,down
+t10,dd x r3 best,2022,dd90<=-10% & r3<=-22%,2022-11-09,up
+t10,dd x r3 best,2026,dd90<=-10% & r3<=-22%,2026-12-04,censored
+t10,dd x r3 plateau,2017,dd90<=-35% & r3<=-18%,2017-07-16,up
+t10,dd x r3 plateau,2018,dd90<=-30% & r3<=-20%,2018-02-05,up
+t10,dd x r3 plateau,2018,dd90<=-30% & r3<=-20%,2018-11-20,down
+t10,dd x r3 plateau,2020,dd90<=-25% & r3<=-22%,2020-03-12,up
+t10,dd x r3 plateau,2022,dd90<=-30% & r3<=-22%,2022-06-13,down
+t10,dd x r3 plateau,2022,dd90<=-30% & r3<=-22%,2022-11-09,up
+t10,dd x r3 plateau,2026,dd90<=-25% & r3<=-22%,2026-12-04,censored
+t10,deployed rule,2016,dd90<=-20% & r3<=-20%,2016-06-22,up
+t10,deployed rule,2017,dd90<=-20% & r3<=-20%,2017-01-07,down
+t10,deployed rule,2017,dd90<=-20% & r3<=-20%,2017-03-18,up
+t10,deployed rule,2017,dd90<=-20% & r3<=-20%,2017-09-14,up
+t10,deployed rule,2018,dd90<=-20% & r3<=-20%,2018-02-05,up
+t10,deployed rule,2018,dd90<=-20% & r3<=-20%,2018-11-20,down
+t10,deployed rule,2020,dd90<=-20% & r3<=-20%,2020-03-12,up
+t10,deployed rule,2022,dd90<=-20% & r3<=-20%,2022-06-13,down
+t10,deployed rule,2022,dd90<=-20% & r3<=-20%,2022-11-09,up
+t10,deployed rule,2026,dd90<=-20% & r3<=-20%,2026-12-04,censored
