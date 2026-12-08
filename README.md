@@ -116,7 +116,7 @@ Chart: `out/chart_dec2026_v2.png`. `state/monitor_state.json` was seeded with th
 
 ### On GitHub (live)
 
-GitHub runs `.github/workflows/btc-monitor.yml` every 15 min, at minutes 4, 19, 34 and 49 of each hour. Those minutes avoid GitHub's busiest slots (:00, :15, :30, :45), when scheduled runs get delayed or dropped. Each run executes `python3 monitor.py --once`, which does a full check if one is due and otherwise only the price tripwire. When the state changes, it commits `state/monitor_state.json` back to the repo.
+GitHub runs `.github/workflows/btc-monitor.yml` every 15 min, at minutes 4, 19, 34 and 49 of each hour. Those minutes avoid GitHub's busiest slots (:00, :15, :30, :45), when scheduled runs get delayed or dropped. A push of code to `main` also starts a run; the monitor's own state commits don't. Every run starts from the newest `main`, so a run that waited behind another one still sees the state that run saved. Each run executes `python3 monitor.py --once`, which does a full check if one is due and otherwise only the price tripwire. When the state changes, it commits `state/monitor_state.json` back to the repo.
 
 * **Where alerts go:** repo → Settings → Secrets and variables → Actions. Set these:
   * `NTFY_TOPIC`;

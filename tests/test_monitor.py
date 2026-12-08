@@ -195,3 +195,5 @@ def test_workflow_passes_every_alert_setting():
     for k in ("NTFY_TOPIC", "SMTP_USER", "SMTP_PASSWORD", "EMAIL_TO", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
         assert f"{k}: ${{{{ secrets.{k} }}}}" in wf, k
     assert "python3 monitor.py --once" in wf and '"4,19,34,49 * * * *"' in wf
+    assert "ref: main" in wf                       # a queued run must start from the previous run's saved state
+    assert 'paths-ignore: ["state/**"]' in wf      # state commits must never start another run

@@ -4,6 +4,9 @@ on:
     # every 15 min, at minutes 4/19/34/49: GitHub delays or drops scheduled runs at its busy :00/:15/:30/:45 slots.
     # This is only the tick; monitor.py decides 4h/2h/1h/30m/15m full checks + price tripwire.
     - cron: "4,19,34,49 * * * *"
+  push:                        # a code change is checked at once (and wakes GitHub's scheduler for a new repo)
+    branches: [main]
+    paths-ignore: ["state/**"] # the monitor's own state commits never start a run
   workflow_dispatch:
     inputs:
       test_alert:
@@ -21,6 +24,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main            # newest state, also when this run waited behind another one (else: repeated alerts)
       - name: Run monitor (python stdlib only, no installs)
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
