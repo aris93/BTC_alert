@@ -116,7 +116,7 @@ Chart: `out/chart_dec2026_v2.png`. `state/monitor_state.json` was seeded with th
 
 ### On GitHub (live)
 
-GitHub runs `.github/workflows/btc-monitor.yml` every 15 min. Each run executes `python3 monitor.py --once`, which does a full check if one is due and otherwise only the price tripwire. When the state changes, it commits `state/monitor_state.json` back to the repo.
+GitHub runs `.github/workflows/btc-monitor.yml` every 15 min, at minutes 4, 19, 34 and 49 of each hour. Those minutes avoid GitHub's busiest slots (:00, :15, :30, :45), when scheduled runs get delayed or dropped. Each run executes `python3 monitor.py --once`, which does a full check if one is due and otherwise only the price tripwire. When the state changes, it commits `state/monitor_state.json` back to the repo.
 
 * **Where alerts go:** repo → Settings → Secrets and variables → Actions. Set these:
   * `NTFY_TOPIC`;
@@ -127,7 +127,7 @@ GitHub runs `.github/workflows/btc-monitor.yml` every 15 min. Each run executes 
 * **Test:** Actions → btc-capitulation-monitor → Run workflow, then tick `test_alert`. The run turns red if a channel fails. From this PC: `gh workflow run btc-monitor.yml -f test_alert=true`.
 * **See what it did:** each run's log is on the Actions tab. The current state is the latest `state/monitor_state.json`. To read it here, run `git pull`, then `python monitor.py --status`.
 * **Limits:**
-  * Scheduled runs can start 5–15 min late when GitHub is busy.
+  * Scheduled runs are best effort: they can start 5–15 min late, and GitHub can skip some when it is busy. On 8 Dec 2026 the first schedule (`*/15`) had not started a single run after 4 hours, which is why it moved off the busy minutes.
   * Public repos get unlimited Actions minutes. A private repo would need the cron at `*/30` (about 1,440 min/month).
   * GitHub pauses schedules in repos with no activity for 60 days. The monitor's own state commits count as activity. If GitHub ever emails that the workflow was disabled, re-enable it on the Actions tab.
 

@@ -194,4 +194,4 @@ def test_workflow_passes_every_alert_setting():
     wf = (ROOT / ".github" / "workflows" / "btc-monitor.yml").read_text()
     for k in ("NTFY_TOPIC", "SMTP_USER", "SMTP_PASSWORD", "EMAIL_TO", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
         assert f"{k}: ${{{{ secrets.{k} }}}}" in wf, k
-    assert "python3 monitor.py --once" in wf and '"*/15 * * * *"' in wf
+    assert "python3 monitor.py --once" in wf and '"4,19,34,49 * * * *"' in wf
