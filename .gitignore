@@ -4,3 +4,4 @@ out/logs/
 *.tmp
 alerts.env
 state/monitor.log*
+Set GitHub secrets*.cmd

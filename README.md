@@ -141,7 +141,7 @@ python run_all.py
 `run_all.py` runs everything in about 2 minutes and ends with the headline numbers. Each step's log goes to `out/logs/`. The steps:
 
 1. Fetch fresh candles.
-2. Run the 36 tests.
+2. Run the 37 tests.
 3. Replay the live monitor.
 4. Run the earlier capitulation study and its replays, backtest and optimization.
 5. Run one live check as a dry run, on a copy of the state, sending nothing.
@@ -156,7 +156,7 @@ Use `--offline` to skip the network steps and `--skip-tests` to skip the tests.
 | `python replay.py` | the replays above → `out/replay_v2_alerts.json`, `out/chart_dec2026_v2.png`; `--seed-state` re-seeds `state/` |
 | `node research_alts.js` | re-runs the alt research from Binance (Node ≥18 or a browser console) |
 | `python frequency.py` | how often sell-offs and rebounds happened at each threshold (last 12 months and 2012–2026) |
-| `python -m pytest tests -q` | 36 tests: parsers, failure handling, alert delivery, both replays, exact match with the chat's alerts, parity with pandas, and the capitulation study's regression tests |
+| `python -m pytest tests -q` | 37 tests: parsers, failure handling, alert delivery, both replays, exact match with the chat's alerts, parity with pandas, and the capitulation study's regression tests |
 | `python windows_task.py --enable` / `--disable` | resume / pause the backup task on this laptop; `--status` shows its log |
 
 **Local settings and the backup task:**
@@ -257,6 +257,6 @@ Coin Metrics community daily data (CC BY-NC 4.0) runs to 2026-05-23. Binance BTC
 | `research.py`, `capdetect.py`, `calib.py`, `fastcalib.py`, `data_io.py` | the capitulation study: features, episodes, grid search and walk-forward |
 | `intraday_backtest.py`, `optimize.py` | the previous monitor on every hour since 2017; robustness + purged walk-forward |
 | `legacy/monitor_chat.py` | the chat's first monitor, frozen for A/B tests |
-| `tests/` | the 36 tests; `tests/expected/` holds the chat's outputs for exact regression |
+| `tests/` | the 37 tests; `tests/expected/` holds the chat's outputs for exact regression |
 | `data/` | candles (`btc_daily_close_qvol_2025-06-01.txt` and `hourly_closes_2026-12-03.json` feed `replay.py`); `data/snapshot_20261207/` is the chat's first study's frozen inputs |
 | `out/` | results and charts |
