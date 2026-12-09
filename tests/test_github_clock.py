@@ -13,38 +13,51 @@ import windows_task  # noqa: E402
 NOW = dt.datetime(2026, 12, 8, 20, 30, tzinfo=dt.timezone.utc)
 
 
-def fake_gh(last_scheduled):
+def fake_gh(*scheduled):
     calls = []
 
     def gh(*args):
         calls.append(args)
         if args[0] == "api":
-            runs = [{"created_at": last_scheduled}] if last_scheduled else []
+            runs = [{"created_at": t} for t in scheduled]
             return json.dumps({"total_count": len(runs), "workflow_runs": runs})
         return ""
     return gh, calls
 
 
+def ago(*minutes):
+    return [NOW - dt.timedelta(minutes=m) for m in minutes]
+
+
 def test_should_start():
-    assert C.should_start(None, NOW)                                     # GitHub never ran on its schedule
-    assert not C.should_start(NOW - dt.timedelta(minutes=10), NOW)       # its own clock works
-    assert C.should_start(NOW - dt.timedelta(minutes=30), NOW)           # it skipped a slot or more
+    assert C.should_start([], NOW)                                       # GitHub never ran on its schedule
+    assert not C.should_start(ago(8, 23, 38, 53), NOW)                   # its own clock fires every 15 min
+    assert C.should_start(ago(6), NOW)                                   # one stray run (04:09 on 9 Dec): keep going
+    assert C.should_start(ago(8, 23), NOW)                               # two are not regular yet
+    assert C.should_start(ago(23, 38, 53), NOW)                          # regular, but it skipped the latest slot
+    assert C.should_start(ago(70, 600), NOW)                             # old runs only
 
 
-def test_tick_starts_a_run_only_when_github_is_quiet(monkeypatch):
-    gh, calls = fake_gh(None)
+def test_tick_starts_a_run_unless_github_runs_regularly(monkeypatch):
+    gh, calls = fake_gh()
     monkeypatch.setattr(C, "gh", gh)
     assert C.tick(now=NOW) == "GitHub has never started a scheduled run: started a run"
     assert calls[-1] == ("workflow", "run", "btc-monitor.yml", "-R", "aris93/BTC_alert")
 
-    gh, calls = fake_gh("2026-12-08T20:19:41Z")
+    gh, calls = fake_gh("2026-12-08T20:19:41Z", "2026-12-08T20:04:30Z", "2026-12-08T19:49:10Z")
     monkeypatch.setattr(C, "gh", gh)
-    assert C.tick(now=NOW) == "GitHub's own schedule works (last scheduled run 20:19 UTC): nothing to do"
+    assert C.tick(now=NOW) == "GitHub's own schedule works (3 runs in the last hour, last 20:19 UTC): nothing to do"
     assert [c[0] for c in calls] == ["api"]                              # nothing started
 
-    gh, calls = fake_gh("2026-12-08T19:49:00Z")
+    gh, calls = fake_gh("2026-12-08T20:19:41Z", "2026-12-08T04:09:44Z")
     monkeypatch.setattr(C, "gh", gh)
-    assert C.tick(dry_run=True, now=NOW) == "no scheduled run since 2026-12-08 19:49 UTC: would start a run (dry run)"
+    assert C.tick(now=NOW) == ("GitHub's own schedule is irregular (1 run in the last hour, last 20:19 UTC): "
+                               "started a run")
+    assert calls[-1][0] == "workflow"
+
+    gh, calls = fake_gh("2026-12-08T19:19:00Z")
+    monkeypatch.setattr(C, "gh", gh)
+    assert C.tick(dry_run=True, now=NOW) == "no scheduled run since 2026-12-08 19:19 UTC: would start a run (dry run)"
     assert [c[0] for c in calls] == ["api"]
 
 

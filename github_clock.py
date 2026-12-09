@@ -1,11 +1,15 @@
-"""Laptop clock for the GitHub monitor: start a GitHub run when GitHub's own schedule is not firing.
+"""Laptop clock for the GitHub monitor: start a GitHub run when GitHub's own schedule is not firing regularly.
 
 On 8 Dec 2026 GitHub's scheduler had not started a single run for this new repo in 5 hours, although runs started
 by hand or by a push worked. Others report the same in 2026. So the Windows task "BTC monitor GitHub clock"
 (python windows_task.py --clock) runs this every 15 minutes:
 
-  * if GitHub itself started a scheduled run in the last 25 minutes, its clock works: do nothing;
+  * if GitHub's own schedule fires regularly (3+ scheduled runs in the last hour, the newest under 15 minutes old),
+    its clock works: do nothing;
   * otherwise start one run of the workflow, exactly like pressing "Run workflow" on the Actions tab.
+
+A stray scheduled run does not count. On 9 Dec GitHub made one at 04:09 and one at 18:02 UTC; the clock used to
+stand back for 25 minutes after each of them, which left gaps of 36 and 28 minutes.
 
 The laptop never checks prices itself. Every check, alert and the saved state stay on GitHub, so there are no
 double alerts even when both clocks fire. It only runs while the PC is on and you are logged in. It needs GitHub
@@ -28,7 +32,9 @@ ROOT = Path(__file__).resolve().parent
 GH = r"D:\claude\tools\gh\bin\gh.exe" if os.path.exists(r"D:\claude\tools\gh\bin\gh.exe") else "gh"
 REPO = "aris93/BTC_alert"
 WORKFLOW = "btc-monitor.yml"
-QUIET_MIN = 25                                           # a scheduled run newer than this: GitHub's clock works
+REGULAR_RUNS = 3                                         # GitHub's clock works: this many scheduled runs in an hour,
+FRESH_MIN = 15                                           # the newest one younger than one tick
+HOUR = dt.timedelta(minutes=60)
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)   # pythonw has no console: keep gh from opening one
 
 
@@ -41,23 +47,30 @@ def gh(*args: str) -> str:
     return r.stdout
 
 
-def last_scheduled_run() -> dt.datetime | None:
-    runs = json.loads(gh("api", f"repos/{REPO}/actions/workflows/{WORKFLOW}/runs?event=schedule&per_page=1"))
-    runs = runs.get("workflow_runs") or []
-    return dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00")) if runs else None
+def scheduled_runs() -> list[dt.datetime]:
+    """Start times of GitHub's newest scheduled runs of the workflow, newest first."""
+    runs = json.loads(gh("api", f"repos/{REPO}/actions/workflows/{WORKFLOW}/runs?event=schedule&per_page=5"))
+    return [dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) for r in runs.get("workflow_runs") or []]
 
 
-def should_start(last_scheduled: dt.datetime | None, now: dt.datetime, quiet_min: int = QUIET_MIN) -> bool:
-    return last_scheduled is None or now - last_scheduled > dt.timedelta(minutes=quiet_min)
+def should_start(runs: list[dt.datetime], now: dt.datetime) -> bool:
+    """False only while GitHub's own schedule fires regularly. runs: scheduled run start times, newest first."""
+    recent = [t for t in runs if now - t <= HOUR]
+    return len(recent) < REGULAR_RUNS or now - recent[0] >= dt.timedelta(minutes=FRESH_MIN)
 
 
 def tick(dry_run: bool = False, now: dt.datetime | None = None) -> str:
     now = now or dt.datetime.now(dt.timezone.utc)
-    last = last_scheduled_run()
-    if not should_start(last, now):
-        return f"GitHub's own schedule works (last scheduled run {last:%H:%M} UTC): nothing to do"
-    why = ("GitHub has never started a scheduled run" if last is None
-           else f"no scheduled run since {last:%Y-%m-%d %H:%M} UTC")
+    runs = scheduled_runs()
+    n = sum(now - t <= HOUR for t in runs)
+    if not should_start(runs, now):
+        return f"GitHub's own schedule works ({n} runs in the last hour, last {runs[0]:%H:%M} UTC): nothing to do"
+    if not runs:
+        why = "GitHub has never started a scheduled run"
+    elif n == 0:
+        why = f"no scheduled run since {runs[0]:%Y-%m-%d %H:%M} UTC"
+    else:
+        why = f"GitHub's own schedule is irregular ({n} run{'s' if n != 1 else ''} in the last hour, last {runs[0]:%H:%M} UTC)"
     if dry_run:
         return f"{why}: would start a run (dry run)"
     gh("workflow", "run", WORKFLOW, "-R", REPO)

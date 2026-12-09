@@ -174,6 +174,25 @@ def test_tripwire_and_new_day():
     assert M.tripwire_due(s, 100.0, dt.datetime(2026, 12, 9, 0, 5, tzinfo=UTC))    # first run of a UTC day
 
 
+def test_a_run_a_few_seconds_early_still_checks(tmp_path):
+    """Runs come every 15 min and start a few seconds early or late. Before this fix a run 1-10 s before next_check
+    skipped the check, so on 9 Dec 2026 a third of the checks came one run (15 min) late."""
+    due = dt.datetime(2026, 12, 9, 20, 30, 19, tzinfo=UTC)
+    for early, checked in ((dt.timedelta(seconds=5), True), (dt.timedelta(minutes=4), True),
+                           (dt.timedelta(minutes=15), False)):         # the run between two 30-min checks
+        now = due - early
+        daily, hourly = _flat_daily(now), _hourly(now, [50_000.0] * 72)
+        sp = str(tmp_path / "s.json")
+        st = M.new_state()
+        st.update(next_check=M._iso(due), last_check="2026-12-09T20:00:19Z", last_price=50_000.0,
+                  day=str(now.date()), eff_level=3)
+        M.save_state(sp, st)
+        with contextlib.redirect_stdout(io.StringIO()):
+            s = M.run_once(sp, quiet=True, now=now, alt_fetcher=lambda prefer=None: {},
+                           fetcher=lambda a, iv, n, prefer=None: ("test", daily if iv == "1d" else hourly))
+        assert (s["last_check"] == M._iso(now)) is checked, early
+
+
 def test_capitulation_monitor_state_starts_fresh(tmp_path):
     p = tmp_path / "s.json"
     p.write_text(json.dumps({"level": 2, "episode": {"signal_time": "2026-12-04T23:00:00Z"}, "flush": None,

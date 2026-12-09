@@ -14,7 +14,8 @@ BREAKOUT (checked once per day, on the completed 00:00 UTC daily candle = alread
 MONITOR-DOWN / MONITOR-OK   no exchange answered for 4 runs in a row / data is back.
 
 Cadence 4h/2h/1h/30m/15m by crash proximity; 15 min while waiting for the rebound; 30 min for 72 h after a BUY;
-always a full check on the first run after 00:00 UTC (breakout check); a price tripwire on every run.
+always a full check on the first run after 00:00 UTC (breakout check); a price tripwire on every run. A run up to
+5 min before a check is due does it (runs come every 15 min, a few seconds early or late).
 Research behind every threshold and quoted statistic: README.md, research_alts.js.
 
 Usage:
@@ -58,6 +59,7 @@ P = dict(
 )
 ALTS = ("ETH", "SOL", "XRP", "DOGE", "ADA", "LINK", "AVAX")
 CADENCE_MIN = {0: 240, 1: 120, 2: 60, 3: 30, 4: 15}
+EARLY_MIN = 5   # runs come every 15 min, a few seconds early or late: one this close before next_check does the check
 TRIPWIRE = {0: -0.04, 1: -0.03, 2: -0.025, 3: -0.02, 4: -0.02}  # move since last full check -> check now
 LEVEL_NAME = {0: "CALM", 1: "WATCH", 2: "ARMED", 3: "NEAR-CRASH", 4: "CRASH"}
 # statistics quoted in alerts (Binance 2017-08 -> 2026-12; see README)
@@ -560,7 +562,9 @@ def run_once(state_path: str, force: bool = False, quiet: bool = False, now: dt.
     now = now or dt.datetime.now(dt.timezone.utc)
     fetcher, alt_fetcher = fetcher or fetch, alt_fetcher or fetch_alts
     s = load_state(state_path)
-    due = force or not s.get("next_check") or now >= _parse(s["next_check"])
+    # without EARLY_MIN, a run that started 1-10 s before next_check skipped the check: on 9 Dec 2026 a third of
+    # the due checks came one run (15 min) late
+    due = force or not s.get("next_check") or now >= _parse(s["next_check"]) - dt.timedelta(minutes=EARLY_MIN)
     try:
         src_h, hourly = fetcher("BTC", "1h", 72, s.get("source"))
     except Exception as e:  # noqa: BLE001
