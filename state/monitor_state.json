@@ -1,9 +1,9 @@
 {
  "level": 3,
  "eff_level": 3,
- "next_check": "2026-12-10T06:30:17Z",
- "last_check": "2026-12-10T06:00:17Z",
- "last_price": 48727.57,
+ "next_check": "2026-12-10T07:00:19Z",
+ "last_check": "2026-12-10T06:30:19Z",
+ "last_price": 48675.06,
  "episode": {
   "start": "2026-12-04T23:00:00Z",
   "phase": "bought",
