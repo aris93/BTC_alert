@@ -1,9 +1,9 @@
 {
  "level": 4,
  "eff_level": 4,
- "next_check": "2026-12-11T17:15:14Z",
- "last_check": "2026-12-11T17:00:14Z",
- "last_price": 46746.2,
+ "next_check": "2026-12-11T17:30:13Z",
+ "last_check": "2026-12-11T17:15:13Z",
+ "last_price": 46846.15,
  "episode": {
   "start": "2026-12-04T23:00:00Z",
   "phase": "bought",
@@ -31,7 +31,7 @@
     "AVAX": 5.405
    }
   },
-  "last_crash": "2026-12-11T17:00:14Z"
+  "last_crash": "2026-12-11T17:15:13Z"
  },
  "breakout": null,
  "bo_last_cond": null,
@@ -47,5 +47,5 @@
   "rsi14": 29.815412618855277
  },
  "source": "binance-vision",
- "last_crash": "2026-12-11T17:00:14Z"
+ "last_crash": "2026-12-11T17:15:13Z"
 }
