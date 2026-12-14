@@ -18,7 +18,7 @@ It runs free on GitHub Actions every 15 minutes. Every threshold and every numbe
   * `CRASH-SETUP` came 4 Dec 23:00 UTC at $46,019.
   * `REBOUND-BUY` came 5 Dec 18:00 UTC at $44,411.
   * `REBOUND-FAILED` stays armed until the episode closes: it fires on a BTC 1h close below $41,328. The episode closes 7 days after BTC last met the crash condition (3-day or 14-day return ≤ −20%), and no new `CRASH-SETUP` comes before that.
-* **The Windows task that checks prices on this laptop ("BTC capitulation monitor") stays paused** while GitHub runs the monitor, or every alert comes twice. It is a backup only (see "On this PC").
+* **The Windows task that checked prices on this laptop ("BTC capitulation monitor") was removed on 14 Dec 2026**, so it can't be switched on next to GitHub by mistake: both together would send every alert twice. "To switch back to the laptop" under "On this PC" brings it back.
 
 ## Alerts
 
@@ -159,19 +159,19 @@ Use `--offline` to skip the network steps and `--skip-tests` to skip the tests.
 | `node research_alts.js` | re-runs the alt research from Binance (Node ≥18 or a browser console) |
 | `python frequency.py` | how often sell-offs and rebounds happened at each threshold (last 12 months and 2012–2026) |
 | `python -m pytest tests -q` | 41 tests: parsers, failure handling, alert delivery, both replays, exact match with the chat's alerts, parity with pandas, and the capitulation study's regression tests |
-| `python windows_task.py --enable` / `--disable` | resume / pause the backup task on this laptop; `--status` shows its log |
+| `python windows_task.py` | reinstall the laptop backup task (removed 14 Dec 2026) and start one run; then `--disable` / `--enable` pause and resume it, `--status` shows its log |
 | `python windows_task.py --clock --status` | the laptop clock for GitHub: last and next tick and its log (`--clock --disable` pauses it) |
 | `python github_clock.py --dry-run` | says whether the clock would start a GitHub run now, without starting one |
 
 **Local settings and the backup task:**
 
 * Local runs read their settings from `alerts.env`, which stays private and out of git. The template is `alerts.env.example`.
-* The Windows task **BTC capitulation monitor** runs `pythonw.exe monitor.py --once --log state\monitor.log` every 15 minutes while you are logged in. It is **paused** while GitHub runs the monitor. Never run both: every alert would come twice, and the two copies would keep separate state.
+* The Windows task **BTC capitulation monitor** ran `pythonw.exe monitor.py --once --log state\monitor.log` every 15 minutes while you were logged in. It was removed on 14 Dec 2026, so it can't be switched on next to GitHub by mistake. Never run both: every alert would come twice, and the two copies would keep separate state.
 * The Windows task **BTC monitor GitHub clock** (since 8 Dec 2026) fills in for GitHub's scheduler, which fires only a few times a day for this repo. Every 15 minutes it runs `github_clock.py`. That script starts one GitHub run (like "Run workflow") unless GitHub's own schedule fires regularly: 3 or more scheduled runs in the last hour, the newest under 15 minutes old. A stray scheduled run doesn't count. It checks no prices itself, so it is safe next to GitHub: all checks, alerts and state stay there. It needs GitHub CLI signed in on this PC and works only while the PC is on, awake and you are signed in. Its log is `state/github_clock.log`. If GitHub's own runs ever come every 15 minutes, it stands back by itself; remove it with `python windows_task.py --clock --remove`.
 * To switch back to the laptop:
-  1. Run `git pull`, so the laptop starts from GitHub's latest state.
-  2. Run `python windows_task.py --enable`.
-  3. Disable the workflow on GitHub's Actions tab.
+  1. Disable the workflow on GitHub's Actions tab, and pause the clock: `python windows_task.py --clock --disable`.
+  2. Run `git pull`, so the laptop starts from GitHub's latest state.
+  3. Run `python windows_task.py`. It reinstalls the task and starts one run at once.
 * `certs/isrg_roots.pem` (ISRG Root X2, copied from certifi's Mozilla bundle) is trusted on top of the system store. This PC's Windows store lacks that root, so Python rejected ntfy.sh's Let's Encrypt certificate as "expired".
 
 ## What changed from the chat's version

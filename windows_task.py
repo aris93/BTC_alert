@@ -1,9 +1,10 @@
 """Windows Task Scheduler tasks for this project (no admin rights needed), each every 15 minutes:
 
   * "BTC capitulation monitor": runs the monitor on this PC. A backup for the GitHub workflow: never run it
-    together with GitHub (every alert would come twice, from two separate states). Paused since 8 Dec 2026.
+    together with GitHub (every alert would come twice, from two separate states). Removed on 14 Dec 2026;
+    `python windows_task.py` reinstalls it.
   * "BTC monitor GitHub clock" (--clock): starts a GitHub run when GitHub's own schedule is not firing
-    (see github_clock.py). It checks nothing itself, so it is safe next to GitHub.
+    regularly (see github_clock.py). It checks nothing itself, so it is safe next to GitHub.
 
   python windows_task.py [--clock]             install or update the task, then run it once now
   python windows_task.py [--clock] --status    last and next run, and the end of the log
